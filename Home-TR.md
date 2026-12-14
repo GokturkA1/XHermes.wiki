@@ -2,7 +2,7 @@
   🌐 <b>Dil / Language:</b> <a href="Home">English</a> | <b>Türkçe</b>
 </p>
 
-# 🪽 XHermes Wiki (`v2.2.3`)
+# 🪽 XHermes Wiki
 
 **XHermes**, Android ortamında React Native (**Hermes**, **Static Hermes** ve **JSC**) tabanlı uygulamalarda JavaScript bundle yüklemesine müdahale etmek, harici betikler çalıştırmak, native `.so` kütüphaneleri enjekte edip senkron JSI / Rust + `libffi` üzerinden çağırmak, **Frida Gadget** yönetmek, canlı **Hermes REPL** çalıştırmak ve uzak yönetim (**Web Studio / VS Code / MCP**) sağlamak için geliştirilmiş bir **Xposed / LSPosed / Vector / LSPatch** modülüdür.
 
