@@ -1,34 +1,38 @@
+<p align="center">
+  🌐 <b>Language / Dil:</b> <b>English</b> | <a href="Home-TR">Türkçe</a>
+</p>
+
 # 🪽 XHermes Wiki (`v2.2.3`)
 
-**XHermes**, Android ortamında React Native (**Hermes**, **Static Hermes** ve **JSC**) tabanlı uygulamalarda JavaScript bundle yüklemesine müdahale etmek, harici betikler çalıştırmak, native `.so` kütüphaneleri enjekte edip senkron JSI / Rust + `libffi` üzerinden çağırmak, **Frida Gadget** yönetmek, canlı **Hermes REPL** çalıştırmak ve uzak yönetim (**Web Studio / VS Code / MCP**) sağlamak için geliştirilmiş bir **Xposed / LSPosed / Vector / LSPatch** modülüdür.
+**XHermes** is an **Xposed / LSPosed / Vector / LSPatch** module for Android designed to intercept React Native (**Hermes**, **Static Hermes**, and **JSC**) JavaScript bundle loading, inject custom pre/post scripts, load native `.so` libraries and invoke them synchronously from Hermes via **Rust + `libffi` + JSI**, manage **Frida Gadget**, run a live **Hermes REPL**, and control everything remotely via **Web Studio**, **VS Code**, or **MCP**.
 
 ---
 
-## 📚 Dokümantasyon Rehberi
+## 📚 Documentation Guide
 
-| Sayfa | İçerik |
+| Page | Contents |
 |---|---|
-| **[⚡ Native `.so`, `JNI_OnLoad` & FFI / JSI](FFI-and-Native)** | Doğrudan `JNI_OnLoad`, Rust + `libffi` FFI köprüsü (`libxhermes_ffi.so`), senkron JSI `HostFunction`, karışık tip & 32 argüman desteği, `xhermes_emit_event` olay kuyruğu ve `globalThis.__XHermes` tam API referansı. |
-| **[📦 `.xhermes` Bundle & Manifest Şeması](Bundle-Manifest)** | Modül paketleme (`.xhermes` / `.zip`), `manifest.json` alanları, `options` kullanıcı ayarları şeması, gömülü `.so` dizin izolasyonu (`SONAME` / `DT_NEEDED`) ve paketleyici CLI. |
-| **[🌐 Uzak Sunucu, VS Code, REPL & MCP](Remote-and-Ecosystem)** | `XHermes-Remote-Server` (`npm i -g xhermes-remote-server`), Web Studio, QR kod eşleştirme (`xhermes://pair`), Canlı Hermes REPL, VS Code eklentisi ve 24 araçlık MCP sunucusu. |
-| **[🛠️ Derleme, Rust/libffi & CI/CD](Build-and-CI)** | 4 Android ABI (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) için Rust + `libffi` çapraz derleme, Android SDK/NDK gereksinimleri ve GitHub Secrets ile sabit Release Keystore imzalama. |
+| **[⚡ Native `.so`, `JNI_OnLoad` & FFI / JSI](FFI-and-Native)** | Direct `JNI_OnLoad`, Rust + `libffi` FFI bridge (`libxhermes_ffi.so`), synchronous JSI `HostFunction`, mixed-type & 32-arg support, `xhermes_emit_event` event queue, and the complete `globalThis.__XHermes` API reference. |
+| **[📦 `.xhermes` Bundle & Manifest Spec](Bundle-Manifest)** | Module packaging (`.xhermes` / `.zip`), `manifest.json` schema, user-configurable `options`, isolated `.so` directories (`SONAME` / `DT_NEEDED`), and CLI packager. |
+| **[🌐 Remote Server, VS Code, REPL & MCP](Remote-and-Ecosystem)** | `XHermes-Remote-Server` (`npm i -g xhermes-remote-server`), Web Studio, QR pairing (`xhermes://pair`), Live Hermes REPL, VS Code extension, and 24-tool MCP server. |
+| **[🛠️ Build, Rust/libffi & CI/CD](Build-and-CI)** | Cross-compiling Rust + `libffi` for all 4 Android ABIs (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`), Android SDK/NDK requirements, and fixed Release Keystore signing via GitHub Secrets. |
 
 ---
 
-## 🚀 Hızlı Kurulum
+## 🚀 Quick Start
 
-1. **[Releases](https://github.com/GokturkA1/XHermes/releases)** sayfasından güncel `XHermes-v*-release.apk` (veya `debug.apk`) dosyasını kurun.
-2. **Vector / LSPosed** (LibXposed API `101` / `102`) veya **LSPatch** (API `82`) üzerinden XHermes modülünü aktifleştirip hedef React Native uygulamasını kapsama ekleyin.
-   - Self-scope aktiflik göstergesi için isteğe bağlı olarak `com.xhermes` paketini de kapsamda tutabilirsiniz.
-   - `android` sistem paketi **asla** kapsama eklenmemelidir.
-3. *(Opsiyonel)* Tek tıkla hedef uygulama yeniden başlatma (`apps.restart`) ve canlı logcat akışı için **Shizuku / Sui** izni verin.
-4. XHermes uygulamasından betiklerinizi, `.so` kütüphanelerinizi, `.xhermes` modül paketlerinizi veya **Frida Gadget** ayarlarınızı yapılandırıp hedef uygulamayı yeniden başlatın.
+1. Download and install the latest `XHermes-v*-release.apk` (or `debug.apk`) from **[Releases](https://github.com/GokturkA1/XHermes/releases)**.
+2. Enable XHermes in **Vector / LSPosed** (LibXposed API `101` / `102`) or **LSPatch** (API `82`) and add your target React Native app to scope.
+   - Optionally include `com.xhermes` in scope for self-scope activation status detection.
+   - **Never** add the `android` system package to scope.
+3. *(Optional)* Grant **Shizuku / Sui** permission for one-tap target app restarts (`apps.restart`) and live logcat streaming.
+4. Configure scripts, `.so` libraries, `.xhermes` bundles, or **Frida Gadget** in XHermes and restart the target app.
 
 ---
 
-## 📋 Gereksinimler & Desteklenen Platformlar
+## 📋 Requirements & Supported Platforms
 
-- **Android:** Android 7.0 (API 24) ve üzeri
-- **Desteklenen ABI'ler:** `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`
-- **Xposed API:** LibXposed API `102` (`minApiVersion=101`, `targetApiVersion=102`) ve Legacy Xposed / LSPatch API `82`
-- **React Native:** Legacy (`CatalystInstanceImpl`) ve Bridgeless (`ReactInstance`); modern RN (`0.84+`) üzerinde doğrudan senkron JSI (`ffiMode: "jsi"`), eski RN (`0.71–0.83`) üzerinde otomatik güvenli `loopback` FFI (`ffiMode: "loopback"`).
+- **Android:** Android 7.0 (API 24) and higher
+- **Supported ABIs:** `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`
+- **Xposed API:** LibXposed API `102` (`minApiVersion=101`, `targetApiVersion=102`) and Legacy Xposed / LSPatch API `82`
+- **React Native:** Legacy (`CatalystInstanceImpl`) and Bridgeless (`ReactInstance`); direct synchronous JSI (`ffiMode: "jsi"`) on modern RN (`0.84+`), automatic safe `loopback` FFI (`ffiMode: "loopback"`) on older RN (`0.71–0.83`).
