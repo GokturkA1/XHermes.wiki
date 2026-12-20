@@ -4,7 +4,7 @@
 
 # 🪽 XHermes Wiki
 
-**XHermes** is an **Xposed / LSPosed / Vector / LSPatch** module for Android designed to intercept React Native (**Hermes**, **Static Hermes**, and **JSC**) JavaScript bundle loading, inject custom pre/post scripts, load native `.so` libraries and invoke them synchronously from Hermes via **Rust + `libffi` + JSI**, manage **Frida Gadget**, run a live **Hermes REPL**, and control everything remotely via **Web Studio**, **VS Code**, or **MCP**.
+**XHermes** is an **Xposed / LSPosed / Vector / [NPatch](https://github.com/7723mod/NPatch)** module for Android designed to intercept React Native (**Hermes**, **Static Hermes**, and **JSC**) JavaScript bundle loading, inject custom pre/post scripts, load native `.so` libraries and invoke them synchronously from Hermes via **Rust + `libffi` + JSI**, manage **Frida Gadget**, run a live **Hermes REPL**, and control everything remotely via **Web Studio**, **VS Code**, or **MCP**.
 
 ---
 
@@ -22,7 +22,7 @@
 ## 🚀 Quick Start
 
 1. Download and install the latest `XHermes-v*-release.apk` (or `debug.apk`) from **[Releases](https://github.com/GokturkA1/XHermes/releases)**.
-2. Enable XHermes in **Vector / LSPosed** (LibXposed API `101` / `102`) or **LSPatch** (API `82`) and add your target React Native app to scope.
+2. Enable XHermes in **Vector / LSPosed** (rooted, LibXposed API `101` / `102`) or patch the target APK with **[NPatch](https://github.com/7723mod/NPatch)** (rootless, LibXposed API `101` / `102`), and add your target React Native app to scope.
    - Optionally include `com.xhermes` in scope for self-scope activation status detection.
    - **Never** add the `android` system package to scope.
 3. *(Optional)* Grant **Shizuku / Sui** permission for one-tap target app restarts (`apps.restart`) and live logcat streaming.
@@ -34,5 +34,5 @@
 
 - **Android:** Android 7.0 (API 24) and higher
 - **Supported ABIs:** `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`
-- **Xposed API:** LibXposed API `102` (`minApiVersion=101`, `targetApiVersion=102`) and Legacy Xposed / LSPatch API `82`
+- **Xposed API:** LibXposed API `102` (`minApiVersion=101`, `targetApiVersion=102`) — Vector / modern LSPosed (rooted) & **[NPatch](https://github.com/7723mod/NPatch)** (rootless)
 - **React Native:** Legacy (`CatalystInstanceImpl`) and Bridgeless (`ReactInstance`); direct synchronous JSI (`ffiMode: "jsi"`) on modern RN (`0.84+`), automatic safe `loopback` FFI (`ffiMode: "loopback"`) on older RN (`0.71–0.83`).
