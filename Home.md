@@ -23,7 +23,7 @@
 
 1. Download and install the latest `XHermes-v*-release.apk` (or `debug.apk`) from **[Releases](https://github.com/GokturkA1/XHermes/releases)**.
 2. Enable XHermes in **[Vector](https://github.com/JingMatrix/Vector) / LSPosed** (rooted, LibXposed API `101` / `102`) or patch the target APK with **[NPatch](https://github.com/7723mod/NPatch)** (rootless, LibXposed API `101` / `102`), and add your target React Native app to scope.
-   - Optionally include `com.xhermes` in scope for self-scope activation status detection.
+   - Optionally include `net.gokturka.xhermes` in scope for self-scope activation status detection.
    - **Never** add the `android` system package to scope.
 3. *(Optional)* Grant **Shizuku / Sui** permission for one-tap target app restarts (`apps.restart`) and live logcat streaming.
 4. Configure scripts, `.so` libraries, `.xhermes` bundles, or **Frida Gadget** in XHermes and restart the target app.

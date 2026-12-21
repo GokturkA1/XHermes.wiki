@@ -57,7 +57,7 @@ Derlenen APK konumları:
 
 - **`rust/` (`xhermes_ffi_core`):** `staticlib` olarak derlenir; `dlopen` handle önbelleği, `libffi` çağrı motoru, `serde_json` marshalling, `xhermes_emit_event` ring buffer ve JNI köprüsünü barındırır.
 - **`src/main/cpp/jsi_shim.cpp`:** Yalnızca Hermes `facebook::jsi::Runtime` vtable bağlamasını yapar ve `dl_iterate_phdr` → `PT_DYNAMIC` → `DT_STRTAB` ile linker namespace bağımsız JSI ABI doğrulaması gerçekleştirir.
-- **`src/main/cpp/xhermes_ffi.map`:** Linker `--version-script` ile yalnızca `Java_com_xhermes_module_NativeFfiBridge_*` ve `xhermes_emit_event` sembollerini dışa aktararak hedef uygulamalardaki kütüphanelerle sembol çakışmasını engeller.
+- **`src/main/cpp/xhermes_ffi.map`:** Linker `--version-script` ile yalnızca `Java_net_gokturka_xhermes_module_NativeFfiBridge_*` ve `xhermes_emit_event` sembollerini dışa aktararak hedef uygulamalardaki kütüphanelerle sembol çakışmasını engeller.
 
 ---
 

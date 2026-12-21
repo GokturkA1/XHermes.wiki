@@ -57,7 +57,7 @@ Output APKs:
 
 - **`rust/` (`xhermes_ffi_core`):** Built as a `staticlib`; owns the `dlopen` handle cache, `libffi` calling engine, `serde_json` marshalling, `xhermes_emit_event` ring buffer, and `jni` entrypoints.
 - **`src/main/cpp/jsi_shim.cpp`:** Thin C++20 adapter for Hermes `facebook::jsi::Runtime` vtable calls, using `dl_iterate_phdr` → `PT_DYNAMIC` → `DT_STRTAB` for namespace-independent JSI ABI verification.
-- **`src/main/cpp/xhermes_ffi.map`:** Linker `--version-script` exporting only `Java_com_xhermes_module_NativeFfiBridge_*` and `xhermes_emit_event` to prevent symbol collisions inside target apps.
+- **`src/main/cpp/xhermes_ffi.map`:** Linker `--version-script` exporting only `Java_net_gokturka_xhermes_module_NativeFfiBridge_*` and `xhermes_emit_event` to prevent symbol collisions inside target apps.
 
 ---
 

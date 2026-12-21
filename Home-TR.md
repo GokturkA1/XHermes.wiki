@@ -23,7 +23,7 @@
 
 1. **[Releases](https://github.com/GokturkA1/XHermes/releases)** sayfasından güncel `XHermes-v*-release.apk` (veya `debug.apk`) dosyasını kurun.
 2. **[Vector](https://github.com/JingMatrix/Vector) / LSPosed** (rootlu, LibXposed API `101` / `102`) üzerinden XHermes modülünü aktifleştirip hedef React Native uygulamasını kapsama ekleyin veya rootsuz kurulum için hedef APK'yı **[NPatch](https://github.com/7723mod/NPatch)** (LibXposed API `101` / `102`) ile yamalayın.
-   - Self-scope aktiflik göstergesi için isteğe bağlı olarak `com.xhermes` paketini de kapsamda tutabilirsiniz.
+   - Self-scope aktiflik göstergesi için isteğe bağlı olarak `net.gokturka.xhermes` paketini de kapsamda tutabilirsiniz.
    - `android` sistem paketi **asla** kapsama eklenmemelidir.
 3. *(Opsiyonel)* Tek tıkla hedef uygulama yeniden başlatma (`apps.restart`) ve canlı logcat akışı için **Shizuku / Sui** izni verin.
 4. XHermes uygulamasından betiklerinizi, `.so` kütüphanelerinizi, `.xhermes` modül paketlerinizi veya **Frida Gadget** ayarlarınızı yapılandırıp hedef uygulamayı yeniden başlatın.
