@@ -22,6 +22,7 @@ xhermes-server --port 9090 --token gizli-token
 - **Web Studio Arayüzü:** Sözdizimi renklendirmeli JS editörü, hedef uygulama yönetimi, `.so` yükleme ve ELF sembol inceleyici, `.xhermes` bundle detayları & `options` ayarları, Frida Gadget yönetimi.
 - **QR Kod ile Tek Dokunuşta Eşleştirme (`xhermes://pair`):** Web Studio ayarlarında üretilen QR kodu Android XHermes içindeki **QR Tara** butonuyla okutarak sunucu adresi (yerel IP veya ngrok) ve Auth Token'ı otomatik kaydedebilirsiniz.
 - **Canlı Hermes REPL & Boyutlandırılabilir Konsol:** Alt konsol çubuğundan hedef uygulamanın Hermes çalışma zamanında anlık JS ifadeleri (`globalThis.__XHermes`, `HermesInternal` vb.) çalıştırabilirsiniz.
+  - *Android 11+ `AppsFilter` / HMA Dayanıklılığı:* Hedef uygulama `content://net.gokturka.xhermes.provider` adresine doğrudan erişemediğinde XHermes otomatik olarak ayar/kütüphane IPC'si için **LibXposed `RemotePreferences` / `RemoteFile`** kanalına, canlı REPL değerlendirme ve hook kaydı için ise **kimlik doğrulamalı `127.0.0.1` loopback REPL broker**'ına (`RemotePreferences` üzerinden paylaşılan rastgele port + token) geçerek kesintisiz çalışır.
 - **Bundle Paketleyici CLI:**
   ```bash
   xhermes-server pack ./my-module-folder -o my-module.xhermes

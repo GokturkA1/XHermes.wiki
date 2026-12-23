@@ -35,4 +35,5 @@
 - **Android:** Android 7.0 (API 24) ve üzeri
 - **Desteklenen ABI'ler:** `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`
 - **Xposed API:** LibXposed API `102` (`minApiVersion=101`, `targetApiVersion=102`) — **[Vector](https://github.com/JingMatrix/Vector)** / modern LSPosed (rootlu) ve **[NPatch](https://github.com/7723mod/NPatch)** (rootsuz)
-- **React Native:** Legacy (`CatalystInstanceImpl`) ve Bridgeless (`ReactInstance`); modern RN (`0.84+`) üzerinde doğrudan senkron JSI (`ffiMode: "jsi"`), eski RN (`0.71–0.83`) üzerinde otomatik güvenli `loopback` FFI (`ffiMode: "loopback"`).
+- **Android 11+ Paket Görünürlüğü (`AppsFilter` / HMA):** Hedef uygulamalar `SettingsProvider`'a doğrudan erişemediğinde XHermes, yapılandırma ve `.so` aktarımı için LibXposed **`RemotePreferences` / `RemoteFile`** IPC'sine; canlı REPL ve hook kaydı için ise kimlik doğrulamalı **`127.0.0.1` loopback REPL broker** kanalına sorunsuz geçiş yapar.
+- **React Native:** Legacy (`CatalystInstanceImpl`) ve Bridgeless (`ReactInstance`); RN `0.75–0.77` (`pre79`), `0.79–0.80`, `0.81`, `0.82–0.85` ve `0.86–0.89` için vendored 5 adaptörlü çoklu-ABI senkron JSI (`ffiMode: "jsi"`), eşleşmeyen/eski (`<=0.74`, `0.78` vb.) veya bilinmeyen gelecek RN sürümleri için otomatik güvenli `loopback` HTTP fallback (`ffiMode: "loopback"`).

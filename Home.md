@@ -35,4 +35,5 @@
 - **Android:** Android 7.0 (API 24) and higher
 - **Supported ABIs:** `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`
 - **Xposed API:** LibXposed API `102` (`minApiVersion=101`, `targetApiVersion=102`) — **[Vector](https://github.com/JingMatrix/Vector)** / modern LSPosed (rooted) & **[NPatch](https://github.com/7723mod/NPatch)** (rootless)
-- **React Native:** Legacy (`CatalystInstanceImpl`) and Bridgeless (`ReactInstance`); direct synchronous JSI (`ffiMode: "jsi"`) on modern RN (`0.84+`), automatic safe `loopback` FFI (`ffiMode: "loopback"`) on older RN (`0.71–0.83`).
+- **Android 11+ Package Visibility (`AppsFilter` / HMA):** When target apps cannot query `SettingsProvider` directly, XHermes seamlessly falls back to LibXposed **`RemotePreferences` / `RemoteFile`** IPC for config/library delivery and an authenticated **`127.0.0.1` loopback REPL broker** for live JS evaluation and hook registration.
+- **React Native:** Legacy (`CatalystInstanceImpl`) and Bridgeless (`ReactInstance`); vendored 5-adapter multi-ABI synchronous JSI (`ffiMode: "jsi"`) across RN `0.75–0.77` (`pre79`), `0.79–0.80`, `0.81`, `0.82–0.85`, and `0.86–0.89`, with automatic safe `loopback` HTTP fallback (`ffiMode: "loopback"`) for unmatched/older (`<=0.74`, `0.78`, etc.) or unknown future RN versions.

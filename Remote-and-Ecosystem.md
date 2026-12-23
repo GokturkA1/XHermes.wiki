@@ -22,6 +22,7 @@ xhermes-server --port 9090 --token your-secret-token
 - **Web Studio UI:** Syntax-highlighted JS editor, target app management, `.so` upload & ELF symbol inspector, `.xhermes` bundle details & `options` configuration, Frida Gadget manager.
 - **One-Tap QR Pairing (`xhermes://pair`):** Scan the QR code generated in Web Studio settings using the Android XHermes **Scan QR** button to auto-fill the server URL (LAN IP or ngrok) and Auth Token.
 - **Live Hermes REPL & Resizable Console:** Evaluate live JS expressions (`globalThis.__XHermes`, `HermesInternal`, etc.) directly inside the running target app's Hermes runtime from the bottom console bar.
+  - *Android 11+ `AppsFilter` / HMA Resilience:* When the target app cannot query `content://net.gokturka.xhermes.provider`, XHermes automatically falls back to **LibXposed `RemotePreferences` / `RemoteFile`** for config/library IPC and an **authenticated `127.0.0.1` loopback REPL broker** (ephemeral port + random token published via `RemotePreferences`) so REPL evaluation and hook registration keep working reliably.
 - **Bundle Packager CLI:**
   ```bash
   xhermes-server pack ./my-module-folder -o my-module.xhermes

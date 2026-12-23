@@ -56,7 +56,8 @@ Derlenen APK konumları:
 ## 3. Native Kütüphane Mimarisi (`android/xhermes-ffi`)
 
 - **`rust/` (`xhermes_ffi_core`):** `staticlib` olarak derlenir; `dlopen` handle önbelleği, `libffi` çağrı motoru, `serde_json` marshalling, `xhermes_emit_event` ring buffer ve JNI köprüsünü barındırır.
-- **`src/main/cpp/jsi_shim.cpp`:** Yalnızca Hermes `facebook::jsi::Runtime` vtable bağlamasını yapar ve `dl_iterate_phdr` → `PT_DYNAMIC` → `DT_STRTAB` ile linker namespace bağımsız JSI ABI doğrulaması gerçekleştirir.
+- **`third_party/jsi/` (Vendored Çoklu-ABI JSI + Meta MIT `LICENSE`):** **`node_modules/react-native` bağımlılığı olmayan** minimal JSI başlık ve `.cpp` kaynaklarını içerir; böylece XHermes arayüzünün React Native sürüm yükseltmeleri native FFI/JSI köprüsünü etkilemez.
+- **`src/main/cpp/jsi_shim.cpp` & `jsi_adapter.cpp`:** `libxhermes_ffi.so` içine **5 namespace-izole C++20 JSI ABI adaptörü** (`pre79`: RN `0.75–0.77`, `79_80`: `0.79–0.80`, `81`: `0.81`, `82_85`: `0.82–0.85`, `86_89`: `0.86–0.89`) derler. Çalışma zamanında `dl_iterate_phdr` → `PT_DYNAMIC` → `DT_STRTAB` sembol yoklamasıyla uyumlu adaptör seçilir (`pre79` pozitif anchor sembolle doğrulanır); eşleşmeyen/eski (`<=0.74`, `0.78` vb.) veya bilinmeyen gelecek RN sürümleri güvenle loopback HTTP köprüsüne düşer.
 - **`src/main/cpp/xhermes_ffi.map`:** Linker `--version-script` ile yalnızca `Java_net_gokturka_xhermes_module_NativeFfiBridge_*` ve `xhermes_emit_event` sembollerini dışa aktararak hedef uygulamalardaki kütüphanelerle sembol çakışmasını engeller.
 
 ---
